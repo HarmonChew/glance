@@ -1,0 +1,9 @@
+# CPU environment for port_deepmind.py export.
+chess==1.11.2
+numpy==2.5.4
+scipy==1.18.1
+jax==0.12.0.1
+jaxlib==0.12.0.1
+dm-haiku==0.0.17
+jaxtyping==0.3.11
+orbax-checkpoint==0.12.8

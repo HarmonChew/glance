@@ -1,0 +1,12 @@
+# Data, checkpoints and run outputs stay out of git (ChessBench alone is 1.1 TB).
+/data/
+/dist/
+*.pt
+runs/
+logs/
+*.bag
+*.zip
+*.zst
+.venv/
+.venv-*/
+__pycache__/

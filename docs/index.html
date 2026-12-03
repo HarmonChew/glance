@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Glance: One-pass action-value chess transformers and value-guided best-first search that scored +198 Elo against DeepMind's 270M chess transformer at similar estimated inference FLOPs.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glance — One-Pass Action-Value Transformers &amp; Best-First Search for Chess</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,500,600,700|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.brown.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.cburnett.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+
+<section class="section publication-header">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column has-text-centered is-four-fifths">
+        <h1 class="title is-2 publication-title">
+          One-Pass Action-Value Transformers and Best-First Search for Chess
+        </h1>
+        <p class="subtitle is-5 publication-subtitle">
+          +198 Elo against DeepMind's 270M chess transformer at a similar estimated inference budget
+        </p>
+
+        <div class="is-size-5 publication-authors author-list">
+          <span class="author-block">
+            <span class="fancy_text_color">Harmon Chew</span>
+          </span>
+        </div>
+        <div class="is-size-6 publication-authors" style="margin-top: 0.35rem; color: #52514e;">
+          <span class="author-block">Technical Whitepaper &middot; December 2026</span>
+        </div>
+
+        <div class="column has-text-centered">
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="#results" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-chart-line"></i></span>
+                <span>Results</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#demo" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-chess"></i></span>
+                <span>Game Demo</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#method" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-sitemap"></i></span>
+                <span>Architecture</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#what-didnt-work" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-flask"></i></span>
+                <span>Negative Results</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/HarmonChew/glance" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code &amp; Weights</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav id="toc" class="toc" aria-label="Contents"></nav>
+<main id="content"></main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        ChessBench and DeepMind checkpoints from <a href="https://github.com/google-deepmind/searchless_chess">Ruoss et al., NeurIPS 2024</a>. Game replay uses <a href="https://github.com/lichess-org/chessground/tree/v9.2.1">Chessground</a>.
+        Page layout based on the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> template.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="./static/js/render.js"></script>
+<script src="./static/js/charts.js"></script>
+<script type="module" src="./static/js/board.js"></script>
+</body>
+</html>

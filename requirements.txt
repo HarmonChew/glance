@@ -1,0 +1,5 @@
+# Install the hardware-specific PyTorch build first if needed.
+torch==2.14.1
+numpy==2.5.4
+scipy==1.18.1
+chess==1.11.2

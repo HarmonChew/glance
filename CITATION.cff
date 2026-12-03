@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Glance, please cite this release."
+title: "Glance: One-Pass Action-Value Transformers and Best-First Search for Chess"
+type: software
+authors:
+  - family-names: Chew
+    given-names: Harmon
+version: "1.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/HarmonChew/glance"
+url: "https://github.com/HarmonChew/glance"
