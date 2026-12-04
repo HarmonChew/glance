@@ -1,0 +1,83 @@
+# lichess-bot config for running Glance as a Lichess BOT account.
+# lichess-bot: https://github.com/lichess-bot-devs/lichess-bot
+#
+# 1. Clone and install lichess-bot (its own venv), then copy this file to
+#    lichess-bot/config.yml.
+# 2. Replace /path/to/glance below with the absolute path of this repository, which
+#    must have its .venv and dist/glance-60m.pt set up as in the README.
+# 3. Put the bot account's token (scope bot:play) in the LICHESS_BOT_TOKEN environment
+#    variable rather than in this file. The token field below is then ignored.
+# 4. On a new account that has never played a game, run `python3 lichess-bot.py -u` once.
+#    It upgrades the account to a BOT account. That cannot be undone.
+#
+# Lichess's full option list is in lichess-bot's config.yml.default. Options left out
+# here take lichess-bot's defaults.
+
+token: "set-LICHESS_BOT_TOKEN-instead"
+url: "https://lichess.org/"
+
+engine:
+  dir: "/path/to/glance"
+  name: "uci.py"                              # must be executable (chmod +x uci.py)
+  interpreter: "/path/to/glance/.venv/bin/python"
+  working_dir: "/path/to/glance"
+  protocol: "uci"
+  ponder: false                               # Glance does not ponder
+  engine_options:                             # passed to uci.py as --key=value
+    weights: "/path/to/glance/dist/glance-60m.pt"
+    player: "bfs13+won"                       # ~1 s/move on one CPU thread
+    device: "cpu"
+    low-time: 10000                           # below 10 s on its clock ...
+    low-time-player: "1ply+won"               # ... play the one-pass move (~0.1 s)
+  # For the 190M flagship on a GPU instead:
+  #   weights: "/path/to/glance/dist/glance-190m.pt"
+  #   player: "bfs48b4+won"
+  #   device: "cuda"
+  uci_options:
+    Threads: 2                                # PyTorch CPU threads
+  draw_or_resign:
+    resign_enabled: false                     # the reported score is an approximation;
+    offer_draw_enabled: false                 # let games finish on the board
+  silence_stderr: false
+
+abort_time: 30
+fake_think_time: false
+move_overhead: 2000                           # ms held back for network lag
+
+challenge:
+  concurrency: 1                              # one game at a time on CPU
+  sort_by: "best"
+  accept_bot: true
+  only_bot: false
+  min_base: 180                               # 3+0 and slower: no clock management
+  max_base: 1800
+  min_increment: 0
+  max_increment: 30
+  variants:
+    - standard                                # trained on standard chess only
+  time_controls:
+    - blitz
+    - rapid
+    - classical
+  modes:
+    - casual
+    - rated
+
+greeting:
+  hello: "Hi! I'm {me}: a chess transformer that scores every move in one pass, plus a 13-board search. How it works: https://glance.harmonchew.dev/"
+  goodbye: "Good game!"
+  hello_spectators: "Glance is a hobby chess transformer trained on Stockfish move values. Whitepaper: https://glance.harmonchew.dev/"
+  goodbye_spectators: "Thanks for watching!"
+
+matchmaking:
+  allow_matchmaking: true                     # challenge other bots when idle, to build a rating
+  challenge_timeout: 30                       # minutes idle before it challenges
+  challenge_initial_time:
+    - 180
+    - 300
+    - 600
+  challenge_increment:
+    - 2
+    - 3
+  challenge_mode: "rated"
+  opponent_rating_difference: 300

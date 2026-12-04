@@ -40,6 +40,18 @@ python evaluate.py puzzles --ckpt dist/glance-60m.pt --limit 20
 
 The first command prints a UCI move from the starting position. Pass `--fen '…'` to use another position. The last command checks the first 20 ChessBench puzzles using the one-ply model. Glance inference uses PyTorch and the chess rules implemented in python-chess.
 
+## Use it in a chess GUI or on Lichess
+
+[uci.py](uci.py) runs Glance as a UCI engine, so chess GUIs, cutechess-cli and lichess-bot can load it. In a GUI, add the venv's Python as the command and `uci.py` as its argument, or run it directly:
+
+```sh
+python uci.py --weights dist/glance-60m.pt --player bfs13+won
+```
+
+Glance spends a fixed search budget on every move and has no clock management. Below `--low-time` milliseconds on its own clock (10 s by default) it plays the one-pass `1ply+won` move instead. The reported score converts the predicted win chance to centipawns and is approximate.
+
+To run it as a Lichess bot, install [lichess-bot](https://github.com/lichess-bot-devs/lichess-bot) and start from [lichess-bot.yml.example](lichess-bot.yml.example).
+
 ## Read the whitepaper
 
 Run a local server and open [localhost:8000](http://localhost:8000) for the charts and four game replays. The page loads JavaScript and styles from public CDNs.
