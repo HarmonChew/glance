@@ -119,7 +119,9 @@ class Engine:
             return False
         self.loaded_key = key
         self.players = {}
-        send(f"info string loaded {os.path.basename(key[0])} on {device} in {time.time() - start:.1f}s")
+        # stderr: UCI clients reject info lines outside a search (e.g. during isready)
+        print(f"Glance: loaded {os.path.basename(key[0])} on {device} in {time.time() - start:.1f}s",
+              file=sys.stderr, flush=True)
         return True
 
     def player(self, key):
