@@ -4,7 +4,7 @@ Glance is a chess transformer trained on Stockfish action values from DeepMind's
 
 AlphaZero-style engines such as Leela Chess Zero also read the board once, but they output move probabilities. Glance outputs a value for every move and spends the compute it saves on a small search. The whitepaper's related-work section covers the differences.
 
-[Technical whitepaper](docs/content.md) · [Reproduction guide](REPRODUCE.md) · [Head-to-head records](docs/static/data/head-to-head.csv) · [Stockfish gauntlet records](docs/static/data/stockfish-gauntlet.csv)
+[Whitepaper](https://glance.harmonchew.dev/) · [Play it in your browser](https://hchess.harmonchew.dev/) · [Reproduction guide](REPRODUCE.md) · [Head-to-head records](docs/static/data/head-to-head.csv) · [Stockfish gauntlet records](docs/static/data/stockfish-gauntlet.csv)
 
 ## Run Glance on CPU
 
